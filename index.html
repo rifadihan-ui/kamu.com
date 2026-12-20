@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#102b50" />
+    <title>Hay Kamu 💙</title>
+    <style>
+      :root {
+        --navy: #082347;
+        --blue: #174b7b;
+        --glass: rgba(8, 35, 69, 0.68);
+        --line: rgba(255, 255, 255, 0.64);
+        --pink: #ff668d;
+        --white: #fff;
+        --gold: #ffe79b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: #fff;
+      }
+      body {
+        min-height: 100svh;
+        overflow-x: hidden;
+        background: #102b50;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .scene {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: -5;
+        background: linear-gradient(
+          180deg,
+          #071c3b 0%,
+          #17466e 35%,
+          #7299a4 67%,
+          #e0b68c 100%
+        );
+      }
+      .stars {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(2px 2px at 12% 17%, #fff 60%, transparent 70%),
+          radial-gradient(1px 1px at 28% 9%, #fff 60%, transparent 70%),
+          radial-gradient(2px 2px at 73% 19%, #fff 60%, transparent 70%),
+          radial-gradient(1px 1px at 87% 12%, #fff 60%, transparent 70%),
+          radial-gradient(1px 1px at 55% 29%, #fff 60%, transparent 70%);
+        opacity: 0.78;
+      }
+      .moon {
+        position: absolute;
+        top: 10%;
+        right: 17%;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #fff4cf;
+        box-shadow: 0 0 35px 12px rgba(255, 240, 190, 0.24);
+      }
+      .mountain {
+        position: absolute;
+        bottom: 19%;
+        width: 120%;
+        height: 40%;
+        left: -10%;
+        background: linear-gradient(145deg, #244b62, #123957);
+        clip-path: polygon(
+          0 75%,
+          12% 45%,
+          24% 67%,
+          38% 17%,
+          51% 62%,
+          67% 28%,
+          82% 68%,
+          94% 40%,
+          100% 72%,
+          100% 100%,
+          0 100%
+        );
+        opacity: 0.95;
+      }
+      .hill {
+        position: absolute;
+        bottom: -5%;
+        left: -10%;
+        width: 125%;
+        height: 38%;
+        border-radius: 48% 52% 0 0;
+        background: linear-gradient(160deg, #66865b, #1d543e 65%, #123b30);
+        transform: rotate(-4deg);
+      }
+      .hill.two {
+        left: 38%;
+        bottom: -9%;
+        height: 31%;
+        background: linear-gradient(155deg, #8b9d61, #356148 60%, #174334);
+        transform: rotate(5deg);
+      }
+      .path {
+        position: absolute;
+        bottom: -15%;
+        left: 35%;
+        width: 31%;
+        height: 48%;
+        background: linear-gradient(90deg, #bca27b, #e6cda0, #aa987c);
+        border-radius: 50% 50% 0 0;
+        transform: perspective(180px) rotateX(12deg);
+        filter: blur(1px);
+        opacity: 0.82;
+      }
+      .flowers {
+        position: absolute;
+        bottom: 3%;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: clamp(15px, 3vw, 27px);
+        letter-spacing: 10px;
+        text-shadow: 0 2px 5px #153a32;
+        opacity: 0.9;
+        white-space: nowrap;
+      }
+      .bubble {
+        position: fixed;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: drift 12s ease-in-out infinite;
+        z-index: -1;
+      }
+      .b1 {
+        width: 75px;
+        height: 75px;
+        top: 14%;
+        left: 7%;
+      }
+      .b2 {
+        width: 34px;
+        height: 34px;
+        top: 31%;
+        right: 10%;
+        animation-delay: -4s;
+      }
+      .b3 {
+        width: 110px;
+        height: 110px;
+        bottom: 23%;
+        right: -35px;
+        animation-delay: -7s;
+      }
+      .b4 {
+        width: 22px;
+        height: 22px;
+        top: 55%;
+        left: 17%;
+        animation-delay: -2s;
+      }
+      @keyframes drift {
+        50% {
+          transform: translateY(-24px) translateX(9px);
+        }
+      }
+      .screen {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px 14px calc(22px + env(safe-area-inset-bottom));
+      }
+      .glass {
+        width: min(100%, 390px);
+        position: relative;
+        border: 1.5px solid var(--line);
+        border-radius: 23px;
+        background: linear-gradient(
+          145deg,
+          rgba(15, 55, 91, 0.76),
+          rgba(5, 24, 52, 0.75)
+        );
+        box-shadow:
+          0 18px 48px rgba(0, 0, 0, 0.35),
+          inset 0 0 26px rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(13px);
+        -webkit-backdrop-filter: blur(13px);
+        padding: 22px 20px 24px;
+        overflow: hidden;
+      }
+      .glass:before,
+      .glass:after {
+        content: "✦";
+        position: absolute;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 13px;
+      }
+      .glass:before {
+        top: 10px;
+        left: 11px;
+      }
+      .glass:after {
+        right: 11px;
+        bottom: 10px;
+      }
+      .pin-title {
+        text-align: center;
+        font-size: clamp(19px, 5vw, 22px);
+        font-weight: 800;
+        margin: 0 0 7px;
+        text-shadow: 0 2px 8px #071b31;
+      }
+      .pin-sub {
+        text-align: center;
+        margin: 0 0 19px;
+        font-size: 14px;
+        color: #e9f4ff;
+      }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 13px;
+        margin: 18px 0 13px;
+      }
+      .dot {
+        height: 13px;
+        width: 13px;
+        border: 2px solid #ff718d;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: 0 0 7px rgba(255, 100, 140, 0.2);
+        transition: 0.2s;
+      }
+      .dot.filled {
+        background: #ff718d;
+        box-shadow: 0 0 12px #ff718d;
+      }
+      .pin-message {
+        min-height: 42px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #fff;
+        margin: 8px 0 15px;
+      }
+      .pin-message strong {
+        color: #ffe59a;
+      }
+      .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+        width: min(100%, 260px);
+        margin: 0 auto;
+      }
+      .key {
+        height: 43px;
+        border-radius: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.68);
+        background: linear-gradient(180deg, #ff7795, #dc3d70);
+        color: #fff;
+        font-weight: 800;
+        font-size: 18px;
+        box-shadow:
+          0 3px 0 #98294d,
+          0 6px 12px #071a30a6;
+        transition: transform 0.1s;
+      }
+      .key:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #98294d;
+      }
+      .key.empty {
+        visibility: hidden;
+      }
+      .key.action {
+        font-size: 16px;
+        background: linear-gradient(180deg, #8caec9, #426e91);
+        box-shadow: 0 3px 0 #294b6c;
+      }
+      .tiny-note {
+        text-align: center;
+        color: #c6d9eb;
+        font-size: 11px;
+        margin: 18px 0 0;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .welcome-card {
+        text-align: center;
+        padding-top: 30px;
+      }
+      .avatar {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 15px;
+        background: radial-gradient(circle at 35% 25%, #fff, #d8e8ff);
+        border: 3px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+          0 0 0 7px rgba(255, 255, 255, 0.1),
+          0 8px 24px #061a32;
+        font-size: 53px;
+        animation: bob 2.8s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-7px) rotate(3deg);
+        }
+      }
+      .flag {
+        position: absolute;
+        right: 17px;
+        top: 17px;
+        font-size: 18px;
+      }
+      .welcome-title {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      .welcome-text {
+        margin: 0 auto 20px;
+        color: #e3f1ff;
+        line-height: 1.6;
+        font-size: 14px;
+        max-width: 290px;
+      }
+      .primary {
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 999px;
+        padding: 11px 23px;
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(100deg, #ff6d92, #dc477a);
+        box-shadow:
+          0 5px 0 #92294d,
+          0 8px 18px #081c37;
+        transition: 0.15s;
+      }
+      .primary:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #92294d;
+      }
+      .message-card {
+        text-align: left;
+        padding: 22px 18px 24px;
+      }
+      .message-card .avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 47px;
+        margin-bottom: 13px;
+      }
+      .message-head {
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      .message-head h2 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      .message-head p {
+        font-size: 12px;
+        color: #d9eafa;
+        margin: 0;
+      }
+      .message-content {
+        font-size: 16px;
+        font-weight: 650;
+        line-height: 1.65;
+        min-height: 155px;
+        white-space: pre-line;
+      }
+      .message-content .highlight {
+        color: #ffe49a;
+      }
+      .progress {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin: 13px 0 17px;
+      }
+      .progress span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #8aa8c3;
+      }
+      .progress span.active {
+        background: #ff829e;
+        box-shadow: 0 0 8px #ff829e;
+      }
+      .message-actions {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .secondary {
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 999px;
+        padding: 10px 17px;
+        color: #eaf5ff;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .finale {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 45%,
+          #55243d 0%,
+          #1d1836 48%,
+          #090e20 100%
+        );
+        z-index: 5;
+        padding: 20px;
+      }
+      .finale-inner {
+        position: relative;
+        z-index: 2;
+      }
+      .final-avatar {
+        width: 112px;
+        height: 112px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #f3e8ed;
+        border: 4px solid rgba(255, 255, 255, 0.8);
+        font-size: 62px;
+        box-shadow: 0 0 30px rgba(255, 150, 188, 0.4);
+      }
+      .love-text {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: clamp(30px, 8vw, 48px);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-shadow:
+          0 0 15px #ff93bd,
+          0 0 32px #f54282;
+        min-height: 62px;
+      }
+      .love-sub {
+        font-size: 14px;
+        color: #ffd9e7;
+        margin-top: 12px;
+      }
+      .heart {
+        position: absolute;
+        bottom: -40px;
+        animation: heartRise linear forwards;
+        pointer-events: none;
+        filter: drop-shadow(0 0 8px rgba(255, 80, 135, 0.6));
+      }
+      @keyframes heartRise {
+        to {
+          transform: translateY(-115vh) rotate(35deg);
+          opacity: 0;
+        }
+      }
+      .restart {
+        margin-top: 26px;
+        border: 1px solid #ffffff85;
+        border-radius: 999px;
+        padding: 9px 16px;
+        background: #ffffff15;
+        color: white;
+        font-size: 12px;
+      }
+      @media (min-width: 700px) {
+        .glass {
+          width: 410px;
+        }
+        .key {
+          height: 48px;
+        }
+        .message-content {
+          min-height: 170px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="moon"></div>
+      <div class="mountain"></div>
+      <div class="hill"></div>
+      <div class="hill two"></div>
+      <div class="path"></div>
+      <div class="flowers">🌼　🌸　🌷　🌼　🌺　🌼　🌸　🌷　🌼</div>
+    </div>
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+
+    <main>
+      <section class="screen" id="pinScreen">
+        <div class="glass">
+          <h1 class="pin-title">💎 Tebak PIN-nya di Sini 😜 💎</h1>
+          <p class="pin-sub">Masukkan 4 angka yang tepat!</p>
+          <div class="dots" aria-label="Empat digit PIN">
+            <span class="dot"></span><span class="dot"></span
+            ><span class="dot"></span><span class="dot"></span>
+          </div>
+          <p class="pin-message" id="pinMessage">
+            PIN rahasianya ada di petunjuk kecil ini. 🤫<br /><strong
+              >Clue: 0123</strong
+            >
+          </p>
+          <div class="keypad" id="keypad">
+            <button class="key" data-num="1">1</button
+            ><button class="key" data-num="2">2</button
+            ><button class="key" data-num="3">3</button>
+            <button class="key" data-num="4">4</button
+            ><button class="key" data-num="5">5</button
+            ><button class="key" data-num="6">6</button>
+            <button class="key" data-num="7">7</button
+            ><button class="key" data-num="8">8</button
+            ><button class="key" data-num="9">9</button>
+            <button class="key empty" tabindex="-1" aria-hidden="true"></button
+            ><button class="key" data-num="0">0</button
+            ><button class="key action" data-action="back">⌫</button>
+          </div>
+          <p class="tiny-note">
+            🔒 Cuma yang berhasil menebak yang boleh masuk 💙
+          </p>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="welcomeScreen">
+        <div class="glass welcome-card">
+          <span class="flag">🇮🇩</span>
+          <div class="avatar">🐰</div>
+          <h2 class="welcome-title">Yeay, berhasil! 💗</h2>
+          <p class="welcome-text">
+            Wah, ternyata kamu pintar juga. Ada sesuatu kecil yang mau aku kasih
+            tahu. Buka pesannya, yuk! 🥰
+          </p>
+          <button class="primary" id="openMessage">BUKA PESANNYA 💌</button>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="messageScreen">
+        <article class="glass message-card">
+          <div class="message-head">
+            <div class="avatar">🐰</div>
+            <h2>Hai, kamu! 💙</h2>
+            <p>Ada pesan kecil khusus buat kamu</p>
+          </div>
+          <div
+            class="message-content"
+            id="messageContent"
+            aria-live="polite"
+          ></div>
+          <div class="progress" id="progress">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="message-actions">
+            <button class="secondary hidden" id="backMessage">← Kembali</button>
+            <button class="primary" id="nextMessage">LANJUT 🤭</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <section class="finale hidden" id="finale">
+      <div class="finale-inner">
+        <div class="final-avatar">🐰</div>
+        <div class="love-text" id="loveText"></div>
+        <p class="love-sub">
+          Jangan lupa senyum hari ini, ya. Kamu berharga. 💗
+        </p>
+        <button class="restart" id="restart">ULANGI DARI AWAL ↻</button>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        // Ubah PIN di sini bila ingin membuat kode rahasia sendiri.
+        const SECRET_PIN = "0123";
+        const pin = [];
+        const $ = (id) => document.getElementById(id);
+        const screens = ["pinScreen", "welcomeScreen", "messageScreen"];
+        const dots = [...document.querySelectorAll(".dot")];
+        let page = 0;
+
+        function showScreen(id) {
+          screens.forEach((s) => $(s).classList.toggle("hidden", s !== id));
+          $("finale").classList.add("hidden");
+        }
+        function drawPin() {
+          dots.forEach((dot, i) =>
+            dot.classList.toggle("filled", i < pin.length),
+          );
+        }
+        function resetPin() {
+          pin.length = 0;
+          drawPin();
+        }
+        function enterDigit(d) {
+          if (pin.length >= 4) return;
+          pin.push(d);
+          drawPin();
+          if (pin.length === 4) {
+            const value = pin.join("");
+            if (value === SECRET_PIN) {
+              $("pinMessage").innerHTML =
+                "PIN benar! Selamat datang, orang spesial. 💗";
+              setTimeout(() => {
+                showScreen("welcomeScreen");
+                resetPin();
+              }, 450);
+            } else {
+              $("pinMessage").innerHTML =
+                "PIN-nya salah! 😅<br><strong>Clue: 0123</strong>";
+              const card = document.querySelector("#pinScreen .glass");
+              card.animate(
+                [
+                  { transform: "translateX(0)" },
+                  { transform: "translateX(-7px)" },
+                  { transform: "translateX(7px)" },
+                  { transform: "translateX(0)" },
+                ],
+                { duration: 260 },
+              );
+              setTimeout(() => {
+                resetPin();
+              }, 450);
+            }
+          }
+        }
+        $("keypad").addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          if (btn.dataset.num !== undefined) enterDigit(btn.dataset.num);
+          if (btn.dataset.action === "back") {
+            pin.pop();
+            drawPin();
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (!$("pinScreen").classList.contains("hidden")) {
+            if (/^\d$/.test(e.key)) enterDigit(e.key);
+            if (e.key === "Backspace") {
+              pin.pop();
+              drawPin();
+            }
+          }
+        });
+
+        const messages = [
+          {
+            text: "Kamu tau ngga? 🤭\n\nAda 5 cara untuk menjadi cantik… 🌷\n\n1. Jadi diri sendiri.\n2. Banyak bersyukur.\n3. Tebar senyum.\n4. Sayangi diri sendiri.\n5. Tetap jadi kamu. 💗",
+            button: "TERUS? 😁",
+          },
+          {
+            text: "Loh… kok ditungguin?! 😜\n\nKan kamu udah cantik. 😊\n\nCantik banget malah! 😍\n\nJadi nggak perlu cari cara lagi, cukup jadi diri kamu sendiri. ✨",
+            button: "ADA LAGI NIH 🤣",
+          },
+          {
+            text: "Aku ada pantun nih! 🤣\n\nJalan-jalan ke Jakarta,\nPulangnya ke Polandia.\nAku kira kamu manusia,\nTernyata bidadari surga. 😭🥰💗",
+            button: "SATU LAGI… 💌",
+          },
+          {
+            text: "Pesan terakhir… 💙\n\nTerima kasih sudah meluangkan waktu buat membaca sampai sini. Semoga hari kamu selalu menyenangkan, urusanmu dimudahkan, dan senyummu nggak pernah kehabisan alasan. Semangat Kerjanya cantik 🌻",
+            button: "LIHAT HADIAHNYA ❤️",
+          },
+        ];
+        let typingTimer = null;
+        function renderMessage() {
+          clearInterval(typingTimer);
+          const item = messages[page];
+          const el = $("messageContent");
+          const chars = Array.from(item.text);
+          el.textContent = "";
+          let i = 0;
+          typingTimer = setInterval(() => {
+            el.textContent += chars[i++];
+            if (i >= chars.length) clearInterval(typingTimer);
+          }, 35);
+          $("nextMessage").textContent = item.button;
+          $("backMessage").classList.toggle("hidden", page === 0);
+          [...$("progress").children].forEach((el, i) =>
+            el.classList.toggle("active", i === page),
+          );
+        }
+        $("openMessage").addEventListener("click", () => {
+          page = 0;
+          renderMessage();
+          showScreen("messageScreen");
+        });
+        $("nextMessage").addEventListener("click", () => {
+          if (page < messages.length - 1) {
+            page++;
+            renderMessage();
+          } else showFinale();
+        });
+        $("backMessage").addEventListener("click", () => {
+          if (page > 0) {
+            page--;
+            renderMessage();
+          }
+        });
+        function showFinale() {
+          clearInterval(typingTimer);
+          screens.forEach((s) => $(s).classList.add("hidden"));
+          $("finale").classList.remove("hidden");
+          const text = "I Love U So Much";
+          $("loveText").textContent = "";
+          let i = 0;
+          const timer = setInterval(() => {
+            $("loveText").textContent = text.slice(0, ++i);
+            if (i >= text.length) clearInterval(timer);
+          }, 125);
+          for (let j = 0; j < 26; j++) setTimeout(createHeart, j * 160);
+          let loop = setInterval(createHeart, 420);
+          setTimeout(() => clearInterval(loop), 12000);
+        }
+        function createHeart() {
+          if ($("finale").classList.contains("hidden")) return;
+          const h = document.createElement("span");
+          h.className = "heart";
+          h.textContent = ["💗", "💖", "💕", "❤️", "✨", "🌸"][
+            Math.floor(Math.random() * 6)
+          ];
+          h.style.left = Math.random() * 100 + "%";
+          h.style.fontSize = 17 + Math.random() * 22 + "px";
+          h.style.animationDuration = 4 + Math.random() * 4 + "s";
+          $("finale").appendChild(h);
+          setTimeout(() => h.remove(), 8500);
+        }
+        $("restart").addEventListener("click", () => {
+          clearInterval(typingTimer);
+          resetPin();
+          $("pinMessage").innerHTML =
+            "PIN rahasianya ada di petunjuk kecil ini. 🤫<br><strong>Clue: 0123</strong>";
+          showScreen("pinScreen");
+        });
+      })();
+    </script>
+
+    <!-- Ganti musik.mp3 dengan nama file lagu Anda. Upload di folder yang sama. -->
+    <audio id="bgMusic" src="" loop preload="none"></audio>
+    <button
+      id="musicToggle"
+      type="button"
+      aria-label="Nyalakan musik"
+      aria-pressed="false"
+      style="
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 9999;
+        border: 1px solid #ffffff80;
+        border-radius: 30px;
+        padding: 10px 16px;
+        background: #12365de8;
+        color: white;
+        font: 600 14px system-ui;
+        cursor: pointer;
+      "
+    >
+      🎵 Musik: OFF
+    </button>
+    <script>
+      (() => {
+        const music = document.getElementById("bgMusic");
+        const button = document.getElementById("musicToggle");
+        let attempted = false;
+        music.volume = 0.55;
+        function update() {
+          const on = !music.paused;
+          button.textContent = on ? "🎵 Musik: ON" : "🎵 Musik: OFF";
+          button.setAttribute("aria-pressed", String(on));
+          button.setAttribute(
+            "aria-label",
+            on ? "Matikan musik" : "Nyalakan musik",
+          );
+        }
+        async function play() {
+          try {
+            await music.play();
+            update();
+          } catch (e) {
+            update();
+            if (music.error) button.textContent = "🎵 Cek musik.mp3";
+          }
+        }
+        music.addEventListener("play", update);
+        music.addEventListener("pause", update);
+        music.addEventListener("error", () => {
+          button.textContent = "🎵 Cek musik.mp3";
+        });
+        button.addEventListener("click", () => {
+          attempted = true;
+          if (music.paused) play();
+          else music.pause();
+        });
+        document.addEventListener("click", (e) => {
+          if (!attempted && !button.contains(e.target)) {
+            attempted = true;
+            play();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
